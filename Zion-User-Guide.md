@@ -10,12 +10,41 @@ Zion File System Simulator provides an interface for .NET applications that allo
 
 # Installation
 
-The application installer can be found at this [link](https://github.com/fredericpaladin/Zion/blob/master/ZionInstaller.msi).
+The application installer can be found at this [GitHub repository](https://github.com/fredericpaladin/Zion).
+
+To install the application, simply follow the instructions of the wizard. The installer allows you to choose whether or not you want to include the modules (DLLs) for SimpleFS and Standard Disk, the sample implementations of a file system and a volume manager, respectively.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/installation_001.png)
 
 # Usage
 
+Launch Zion application.
 
-# Parameters
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_001.png)
+
+On the top left part of the screen, you will see the Volume and File System drop downs, from which you can select the implementation you wish to run.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_002.png)
+
+## Parameters
+
+Upon selecting the File System and Volume, you will see additional parameters (note: the number and type of parameters depends on each implementation).
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_003.png)
+
+The Volume includes a parameter called Disk Size that determines how big (in MiB) the virtual disk will be.
+
+In addition, StandardDisk (sample implementation of a Volume Manager) includes the following adjustable parameters:
+
+* Seek Time: it simulates how long (on average) physical disks need to move their magnetic heads to the right track
+* Latency: the time it takes disks to rotate so that the head can access the specific sector
+* Transfer time: how long (on average) it takes for the data to be read and written.
+* Sector Size: the size (in bytes) of each portion of allocation unit. This parameter is currently locked to 512 bytes, like in most real life implementations.
+* Sector Number: the number of portions (sectors) that creates the allocation unit. The allocation unit is the smallest unit of a disk.
+
+SimpleFS (sample implementation of a File System) include the following adjustable parameter:
+
+* Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each lookup.
 
 # Disk Format
 
