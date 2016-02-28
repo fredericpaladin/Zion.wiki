@@ -10,7 +10,7 @@ Zion File System Simulator provides an interface for .NET applications that allo
 
 # Installation
 
-The application installer can be found at this [link]( Zion/ZionInstaller.msi).
+The application installer can be found at this [link](https://github.com/fredericpaladin/Zion/blob/master/ZionInstaller.msi).
 
 # Usage
 
