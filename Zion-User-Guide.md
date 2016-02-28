@@ -67,6 +67,14 @@ If both operations are successful, a green check mark will appear next to the Vo
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_006.png)
 
+The Volume Block section shows the allocation units (blocks) available and reserved by the system.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_007.png)
+
+Statistical information of the disk includes how much space is available, how much it has been used, and how much is reserved by the system.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_008.png)
+
 ## Workload
 
 The workload is a series of I/O operations such as CREATE, DELETE, READ, and WRITE, that run through the Volume and File System simulator. A workload can be saved as a comma separated text file. Example of workload:
@@ -89,12 +97,20 @@ The workload is a series of I/O operations such as CREATE, DELETE, READ, and WRI
 
 Each instruction line has different parameters separated by a comma. The first parameter is the instruction type, the second is the file name, and the third one is the size. Size applies to WRITE and READ only, and it can be in one of the following units (not case sensitive):
 * "mb" or "megabyte": 1,000,000 bytes
-* "mib" or "mebibyte": 1,048,576 bytes (220 bytes)
+* "mib" or "mebibyte": 1,048,576 bytes (2^20 bytes)
 * "kb" or "kilobyte": 1,000 bytes
-* "kib" or "kibibyte": 1,024 bytes (210 bytes)
+* "kib" or "kibibyte": 1,024 bytes (2^10 bytes)
 * "bytes" (by default, if omitted)
 
 Note: while Zion allows you to use MB/MiB as size units, files that are too big might not be written or read. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
+
+Zion provides a tool to generate random I/O instructions. Select the option Create from the menu (under the Open option).
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_009.png).
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_010.png)
+
+In the "Create Workload File" screen, you can select the instructions to include in the workload, the range for the file size, and the number of entries (operations). Note: the "create" option is always selected because the tool needs to have a reference to existing files in order to generate "delete," "read," and "write" instructions.
 
 ## Session
 
