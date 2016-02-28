@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Zion File System Simulator is a tool that simulates file systems and volume managers, and how they handle data storage in a virtual environment. Zion was designed as a teaching tool for computer science students, but it can be used by anyone who wants to learn how file systems are used to manage data in a storage unit.
 
@@ -8,7 +8,7 @@ The application also provide a tool to analyze statistical information which, de
 
 Zion File System Simulator provides an interface for .NET applications that allows programmers to create new volume managers and new file systems, which are dynamically loaded into the application through dynamic-link libraries (DLLs).
 
-# Installation
+## Installation
 
 The application installer can be found at this [GitHub repository](https://github.com/fredericpaladin/Zion).
 
@@ -16,9 +16,18 @@ To install the application, simply follow the instructions of the wizard. The in
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/installation_001.png)
 
-# Usage
+## Usage
 
-Launch Zion application.
+Launch Zion application. The screen is divided into several sections:
+
+* Volume: list of the modules (implementations) installed for the Volume Manager, with the relative adjustable parameters.
+* File System: list of the modules (implementations) installed for the File System, with the relative adjustable parameters.
+* Workload: list of instructions (I/O operations) for the simulator.
+* Files: list of virtual files that are present in the virtual disk (volume).
+* Volume Blocks: graphical representation of the virtual disk, divided by allocation units. The allocation unit is the smallest unit of a disk.
+* Volume (Statistics): statistical information of the disk after formatting
+* Session Metrics: I/O operation metrics regarding the current session
+* Session Log: data logged on each operation
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_001.png)
 
@@ -26,7 +35,7 @@ On the top left part of the screen, you will see the Volume and File System drop
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_002.png)
 
-## Parameters
+### Parameters
 
 Upon selecting the File System and Volume, you will see additional parameters (note: the number and type of parameters depends on each implementation).
 
@@ -40,13 +49,13 @@ In addition, StandardDisk (sample implementation of a Volume Manager) includes t
 * Latency: the time it takes disks to rotate so that the head can access the specific sector
 * Transfer time: how long (on average) it takes for the data to be read and written.
 * Sector Size: the size (in bytes) of each portion of allocation unit. This parameter is currently locked to 512 bytes, like in most real life implementations.
-* Sector Number: the number of portions (sectors) that creates the allocation unit. The allocation unit is the smallest unit of a disk.
+* Sector Number: the number of portions (sectors) that creates the allocation unit.
 
 SimpleFS (sample implementation of a File System) include the following adjustable parameter:
 
 * Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each lookup.
 
-## Mounting and Formatting
+### Mounting and Formatting
 
 In order to be used, a disk needs to be mounted and then formatted.
 
@@ -58,11 +67,11 @@ If both operations are successful, a green check mark will appear next to the Vo
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_006.png)
 
-# Disk Format
 
-# Workload
 
-# Session
+## Workload
 
-# Metrics
+## Session
+
+## Metrics
 
