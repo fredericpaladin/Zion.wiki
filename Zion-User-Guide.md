@@ -46,6 +46,18 @@ SimpleFS (sample implementation of a File System) include the following adjustab
 
 * Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each lookup.
 
+## Mounting and Formatting
+
+In order to be used, a disk needs to be mounted and then formatted.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_004.png)
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_005.png)
+
+If both operations are successful, a green check mark will appear next to the Volume and File System names.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_006.png)
+
 # Disk Format
 
 # Workload
