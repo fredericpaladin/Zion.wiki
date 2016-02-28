@@ -67,9 +67,25 @@ If both operations are successful, a green check mark will appear next to the Vo
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_006.png)
 
-
-
 ## Workload
+
+The workload is a series of I/O operations such as CREATE, DELETE, READ, and WRITE, that run through the Volume and File System simulator. A workload can be saved as a comma separated text file. Example of workload:
+
+`CREATE,file4.txt`
+`CREATE,file5.txt`
+`CREATE,file2.txt`
+`WRITE,file2.txt,1878606 bytes`
+`DELETE,file5.txt`
+`READ,file2.txt,4412717 bytes`
+`CREATE,file6.txt`
+`DELETE,file2.txt`
+`CREATE,file7.txt`
+`WRITE,file4.txt,1593981 bytes`
+`DELETE,file7.txt`
+`CREATE,file8.txt`
+`WRITE,file6.txt,3911544 bytes`
+`WRITE,file8.txt,3972476 bytes`
+`WRITE,file8.txt,59982 bytes`
 
 ## Session
 
