@@ -71,21 +71,30 @@ If both operations are successful, a green check mark will appear next to the Vo
 
 The workload is a series of I/O operations such as CREATE, DELETE, READ, and WRITE, that run through the Volume and File System simulator. A workload can be saved as a comma separated text file. Example of workload:
 
-`CREATE,file4.txt`
-`CREATE,file5.txt`
-`CREATE,file2.txt`
-`WRITE,file2.txt,1878606 bytes`
-`DELETE,file5.txt`
-`READ,file2.txt,4412717 bytes`
-`CREATE,file6.txt`
-`DELETE,file2.txt`
-`CREATE,file7.txt`
-`WRITE,file4.txt,1593981 bytes`
-`DELETE,file7.txt`
-`CREATE,file8.txt`
-`WRITE,file6.txt,3911544 bytes`
-`WRITE,file8.txt,3972476 bytes`
-`WRITE,file8.txt,59982 bytes`
+    CREATE,file4.txt
+    CREATE,file5.txt
+    CREATE,file2.txt
+    WRITE,file2.txt,1878606 bytes
+    DELETE,file5.txt
+    READ,file2.txt,4412717 bytes
+    CREATE,file6.txt
+    DELETE,file2.txt
+    CREATE,file7.txt
+    WRITE,file4.txt,1593981 bytes
+    DELETE,file7.txt
+    CREATE,file8.txt
+    WRITE,file6.txt,3911544 bytes
+    WRITE,file8.txt,3972476 bytes
+    WRITE,file8.txt,59982 bytes
+
+Each instruction line has different parameters separated by a comma. The first parameter is the instruction type, the second is the file name, and the third one is the size. Size applies to WRITE and READ only, and it can be in one of the following units (not case sensitive):
+* "mb" or "megabyte": 1,000,000 bytes
+* "mib" or "mebibyte": 1,048,576 bytes (220 bytes)
+* "kb" or "kilobyte": 1,000 bytes
+* "kib" or "kibibyte": 1,024 bytes (210 bytes)
+* "bytes" (by default, if omitted)
+
+Note: while Zion allows you to use MB/MiB as size units, files that are too big might not be written or read. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
 
 ## Session
 
