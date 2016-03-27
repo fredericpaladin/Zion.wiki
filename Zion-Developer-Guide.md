@@ -116,52 +116,99 @@ public void Init(params object[] args)
 }
 ```
 
-## Events
-
-TODO
-
 ## File System Implementation
 
 This section explains the main details of the implementation of a file system. Note: the descriptions reflect the example of *SimpleFS*, other implementations can follow different rules.
 
-### Main Methods
+### Drive Entry
 
-#### Drive Entry
+The starting point of the file system is the method `DriverEntry()`, which is called upon formatting. Here you create the data structure (for instance, a File Allocation Table) that represents the map of the volume. Note: this data structure needs to be stored somewhere, therefore it is important that you pass the (estimated) size of this structure into the volume manager, so that it can reserve its space. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L73).
 
-The starting point of the file system is the method `DriverEntry()`, which is called upon formatting. Here you create the data structure (for instance, a File Allocation Table) that represents the map of the volume. Note: this data structure needs to be stored somewhere, therefore it is important that you pass the (estimated) size of this structure into the volume manager, so that it can reserve its space. See [example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L73).
-
-#### Create File
+### Create File
 
 The method `Create()` is called each time there is an I/O instruction to *create* a new file. New files do not have any size, yet; however, they do occupy space (1 block/allocation unit) in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
 
-#### Delete File
+### Delete File
 
 The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (that is why there is no interaction with the volume manager); however, they need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
 
-#### Read File
+### Read File
 
 The method `Read()` is called each time there is an I/O instruction to *read* from a file. Use the data structure to retrieve the first block/allocation unit (where the file starts), then the subsequent blocks, and return the data. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L147).
 
-#### Write File
+### Write File
 
 The method `Write()` is called each time there is an I/O instruction to *write* into a file. Use the data structure to retrieve the first block/allocation unit (where the file starts), then the subsequent blocks up to the last one, then append the rest of data. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L185).
-
 
 ## Volume Manager Implementation
 
 This section explains the main details of the implementation of a volume manager. Note: the descriptions reflect the example of *StandardDisk*, other implementations can follow different rules.
 
-### Create File
+### Initialization
 
-### Delete File
+The method `Init()` is called when the volume is getting *mounted*. Here you can set the main parameters such as seek time, latency, transfer time, etc. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L52).
 
-### Read File
+### Format Volume
 
-### Write File
+The method `FormatVolume()` is called when the volume is getting *formatted*. Here you can set the size and number of allocation units, and give an address to them. To simulate the allocations units, you must create a data structure that represents all the blocks in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L64).
 
-TODO
+### Read Block
+
+The method `ReadBlock()` is called when the I/O manager (through the File System) needs to *read* from a specific block. The code to do this should be very simple: it is the File System that does most of job, like passing the address of the block to read. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L85).
+
+### Write Block
+
+The method `WriteBlock()` is called when the I/O manager (through the File System) needs to *write* into a specific block. The code to do this should be very simple: it is the File System that does most of job, like passing the address of the block to write. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L100).
+
+## Events
+
+Both 'IFileSystem' and 'IVolume' interfaces have specific events that can be used in your implementation to pass statistical data back to Zion. Note: raising the events correctly is essential in order for Zion to display the data correctly back to the user.
+
+The events for the file system are:
+* LookupCompleted
+* CreateCompleted
+* DeleteCompleted
+* WriteCompleted
+* ReadCompleted
+
+This is an example of how to raise the event `WriteCompleted` in the file system:
+```cs
+public uint Create(string filename)
+{
+	// Get next address
+	uint addr = LookupNextFree();
+
+	// Create the entry in the table and write the data into the disk
+	//...
+
+	// Raise the event
+	OnCreateCompleted(new FileSystemEventArgs(addr, filename, new byte[0], 1));
+
+	return addr;
+}
+```
+
+The events for the file system are:
+* ReadAddressCompleted
+* WriteAddressCompleted
+
+This is an example of how to raise the event `ReadAddressCompleted` in the volume manager:
+
+```cs
+public byte[] ReadBlock(uint address)
+{
+	decimal time = _seekTime + _latency + _transferTime;
+	byte[] data = _blocks[address].ReadData();
+
+	OnReadAddressCompleted(new VolumeEventArgs(time, address, data.Length));
+
+	return data;
+}
+```
 
 ## Interfaces
+
+This section shows the fields, properties, methods, and events that you must implement in order to create a file system or volume manager.
 
 ### IFileSystem
 
