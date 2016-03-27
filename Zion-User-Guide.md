@@ -116,7 +116,7 @@ In the "Create Workload File" screen, you can select the instructions to include
 
 ## Session
 
-Before running a session in the simulator you first need to load a workload file by clicking the "Open" button on the menu.
+Before running a session in the simulator you first need to load a workload. Click the "Open" button on the menu and select the workload file.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_011.png)
 
@@ -124,25 +124,25 @@ The "Workload" section will show the list of instructions as they appear in the 
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_012.png)
 
-Once the workload is loaded, click the "Run All" button: Zion will execute each instruction from the workload creating, deleting, reading, or writing virtual files from and to the volume, using the file system selected before. The button "Run Selected" (underneath "Run All") allows you to run one instruction at the time, by selecting the desired one from the list of workload.
+Once the workload is loaded, click the "Run All" button: the simulator will execute each instruction from the workload creating, deleting, reading, or writing virtual files from and to the volume, using the file system selected before. The button "Run Selected" (underneath "Run All") allows you to run one instruction at the time, by selecting the desired one from the list of workload.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_013.png)
 
-When all the I/O instructions are executed, you can see the results (space used) in the volume.
+When all the I/O instructions are executed, you can see the results (space used) in the volume statistics.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_015.png)
 
-Click on the "Files" tab to see the list of available files from the workload. Note: the final list of files may not show all the files from the workload, this is because the table does not show ones that have been delete, but only the files that have been created or written.
+Click on the "Files" tab to see the list of available files on the disk. Note: this list may not show all the files from the workload, this is because some files may have been deleted, therefore they are no longer present on the disk.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_014.png)
 
-Click on any file from the list to see which blocks are occupied by that file. Depending on the I/O operations from the workload, the fragmentation of the disk may be more or less visible: in the example above, the selected file is fragmented, since it does not appear in consecutive allocation units (blocks).
+Click on any file name from the list to see which blocks are occupied by that file. Depending on the I/O operations from the workload, the fragmentation of the disk may be more or less visible: in the example above the selected file is fragmented, since it does not appear in consecutive allocation units (blocks).
 
 By default, the Volume Blocks highlights the allocation units using the following color legend:
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_019.png)
 
-In the "Preferences" screen, you can choose to highlight the blocks by file instead:
+In the "Preferences" screen, though, you can choose to highlight the blocks by file instead:
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_018.png)
 
@@ -154,9 +154,13 @@ The "Session Metrics" tab shows the number of bytes read/written from and to the
 
 ### Logs
 
-The "Session Logs" tab shows all the operations performed during the session. Note: the verbosity of the log can be customized in the "Preferences" screen. The session log, together with all the File System and Volume Manager characteristics, can be exported to a text file by clicking the button "Save Log File" from the menu.
+The "Session Logs" tab shows all the operations performed during the session. Note: the verbosity of the log can be customized in the "Preferences" screen. 
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_017.png)
+
+The session log, together with all the File System and Volume Manager characteristics, can be exported to a text file by clicking the button "Save Log File" from the menu.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_013.png)
 
 ## Preferences
 
