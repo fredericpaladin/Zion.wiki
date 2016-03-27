@@ -12,7 +12,7 @@ Include the library *FileSystemInterface.dll* (found at this [GitHub repository]
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_002.png)
 
-Right-click on the project name and select "Properties." In the "Properties" screen, "Applications" tab, click the "Assembly Information..." button.
+Right-click on the project name and select "Properties." In the project "Properties" screen, "Applications" tab, click the "Assembly Information..." button.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_003.png)
 
@@ -30,7 +30,78 @@ After the project has been set up correctly, create a class that represents the 
 
 ## Parameters
 
-TODO
+The Zion user interface shows a series of adjustable parameters for both file system and volume manager:
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_003.png)
+
+These parameters are created via the property `VolumeParameters`. These excerpts show how the parameters for *StandardDisk* and *SimpleFS* are getting created:
+
+```cs
+// Excerpt from VolumeManager.cs
+public Parameters VolumeParameters
+{
+	get
+	{
+		Parameters parameters = new Parameters();
+		parameters.Add("Seek Time", typeof(decimal), DisablingMode.AfterMount, "ms", 15, 1, 20);
+		parameters.Add("Latency", typeof(decimal), DisablingMode.AfterMount, "ms", 3, 0, 10);
+		parameters.Add("Transfer Time", typeof(decimal), DisablingMode.AfterMount, "ms", 0.5, 0.1, 2);
+		parameters.Add("Sector Size", typeof(SectorSize), DisablingMode.AfterMount, "bytes", SectorSize.Size_512);
+		parameters.Add("Sector Number", typeof(SectorNumber), DisablingMode.Never, "", SectorNumber.Sectors_004);
+
+		return parameters;
+	}
+}
+```
+
+```cs
+// Excerpt from FileSystem.cs
+public Parameters FileSystemParameters
+{
+	get
+	{
+		Parameters parameters = new Parameters();
+		parameters.Add("Lookup Algorithm", typeof(LookupAlgorithm), DisablingMode.AfterFormat, "", LookupAlgorithm.Circular);
+
+		return parameters;
+	}
+}
+```
+
+Parameters are returned (displayed on the screen) in the same sequence as they appear in the code.
+
+For each parameter, you need to specify:
+* Name: the text that will appear on the screen
+* Data type: this determines the type of control rendered on the screen:
+ * `bool`: check box
+ * `string`: text box
+ * `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `float`, `double`, `decimal`: numeric "up/down"
+ * `Enum`: drop down. The actual values on the drop down can be the name of each enumeration, or you can customize it by using the `Description` field/class attribute.
+* DisablingMode: this allows Zion to block the value (and make it read-only) after specific events such as mounting and formatting (for instance, the drive size should be read only after the volume is mounted). The possible options are:
+ * `DisablingMode.AfterMount`: the control is disabled after the mounting process.
+ * `DisablingMode.AfterFormat`: the control is disabled after the formatting process.
+ * `DisablingMode.Never`: the control is never disabled.
+* Unit of measure: the label (unit) that will appear on the screen
+* Default value (optional): the value to start with when launching Zion (note: the application will always save the last value entered by the user).
+* Minimum value (optional): this applies to numerical data types only.
+* Maximum value (optional): this applies to numerical data types only.
+
+These parameters are passed (therefore they can be used) as objects in the following methods:
+
+* `Init` (Volume Manager implementation)
+* `FormatVolume` (Volume Manager implementation)
+* `DriverEntry` (File System implementation)
+
+This is an example of how the values for each parameter can be retrieved and used (note: the order of objects is the same as the sequence of parameters created):
+```cs
+public void Init(params object[] args)
+{
+	_seekTime = (decimal)args[0];
+	_latency = (decimal)args[1];
+	_transferTime = (decimal)args[2];
+	_sectorSize = (SectorSize)args[3];
+}
+```
 
 ## Events
 
@@ -38,9 +109,13 @@ TODO
 
 ## File System Implementation
 
+This section explains the main details of the implementation of a file system. Note: you can always follow the example of *SimpleFS* by looking at its [source code](https://github.com/fredericpaladin/Zion/tree/master/SourceCode/SimpleFS).
+
 TODO
 
 ## Volume Manager Implementation
+
+This section explains the main details of the implementation of a volume manager. Note: you can always follow the example of *StandardDisk* by looking at its [source code](https://github.com/fredericpaladin/Zion/tree/master/SourceCode/StandardDisk).
 
 TODO
 
