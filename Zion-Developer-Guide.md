@@ -203,6 +203,7 @@ public byte[] ReadBlock(uint address)
 	decimal time = _seekTime + _latency + _transferTime;
 	byte[] data = _blocks[address].ReadData();
 
+	// Raise the event
 	OnReadAddressCompleted(new VolumeEventArgs(time, address, data.Length));
 
 	return data;
@@ -211,7 +212,7 @@ public byte[] ReadBlock(uint address)
 
 ## Interfaces
 
-This section shows the fields, properties, methods, and events that you must implement in order to create a file system or volume manager.
+This section shows the fields, properties, methods, and events that you must implement in order to create a file system or a volume manager.
 
 ### IFileSystem
 
