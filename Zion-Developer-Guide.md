@@ -28,6 +28,19 @@ After the project has been set up correctly, create a class that represents the 
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_006.png)
 
+## I/O Manager
+
+The I/O manager (code not provided) is in charge of *mounting* and *formatting* the volume, as well as reading/writing from and to the disk.
+
+In Zion, the mounting operations of the I/O manager are:
+ 1. Load File System
+ 2. Load Volume
+ 3. Initialize Volume (calling the method `Init()` from `IVolume`)
+
+And the formatting operations are:
+ 1. Format Volume (calling the method `FormatVolume()` from `IVolume`)
+ 2. Initialize File System Driver (calling the method `DriverEntry()` from `IFileSystem`)
+
 ## Parameters
 
 The Zion user interface shows a series of adjustable parameters for both file system and volume manager:
