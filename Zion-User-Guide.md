@@ -1,18 +1,18 @@
 ## Introduction
 
-Zion File System Simulator is a tool that simulates [file systems](https://en.wikipedia.org/wiki/File_system) and [volume managers](https://en.wikipedia.org/wiki/Computer_data_storage). Zion is as a teaching tool for computer science students, but it can be used by anyone who wants to learn how file systems are used to manage data in a storage unit.
+Zion File System Simulator is a tool that simulates [file systems](https://en.wikipedia.org/wiki/File_system) and [volume managers](https://en.wikipedia.org/wiki/Computer_data_storage). It is as a teaching tool for computer science students, but it can be used by anyone who wants to learn how file systems are used to manage data in a storage unit.
 
 Zion is an application that runs on Windows machines. It allows users to run I/O (input/output) instructions such as "create," "delete," "read," and "write" through a simulated file system, and see where files are being stored in a virtual disk (volume).
 
-The application also provides a tool to analyze statistical information which, depending on the implementation of the file system and volume manager, includes the number of I/O operations, the amount of time spent to complete such operations, the space used in the volume and the disk fragmentation, etc.
+The application also provides a tool to analyze statistical information which, depending on the implementation of the file system and volume manager, includes the number of I/O operations, the amount of time spent to complete such operations, the space used in the volume, the disk fragmentation, etc.
 
-Zion File System Simulator includes an interface for .NET applications that allows programmers to create new volume managers and new file systems, which are dynamically loaded into the application through dynamic-link libraries (DLLs).
+Zion File System Simulator includes an interface ([FileSystemInterface.dll](https://github.com/fredericpaladin/Zion/blob/master/FileSystemInterface.dll)) for .NET applications that allows programmers to create new volume managers and file systems, which can be dynamically loaded into the application through dynamic-link libraries (DLLs).
 
 ## Installation
 
-The application installer can be found at this [GitHub repository](https://github.com/fredericpaladin/Zion).
+The application installer can be found at the [GitHub repository](https://github.com/fredericpaladin/Zion).
 
-To install the application simply follow the instructions of the wizard. The installer allows you to choose whether or not you want to include the modules (DLLs) for *SimpleFS* and *Standard Disk*, which are the sample implementations of a file system and a volume manager, respectively.
+To install the application simply follow the instructions of the wizard. The installer allows you to choose whether or not you want to include the modules (DLLs) for *SimpleFS* and *Standard Disk*, which are the sample implementations of a file system and a volume manager, respectively. The DLLs can be also downloaded manually from the same repository.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/installation_001.png)
 
@@ -25,9 +25,9 @@ The Zion user interface is divided into the following sections:
 * Workload: list of instructions (I/O operations) for the simulator.
 * Files: list of virtual files that are present in the virtual disk (volume).
 * Volume Blocks: graphical representation of the virtual disk, divided by allocation units. The allocation unit is the smallest unit of a disk.
-* Volume (Statistics): statistical information of the disk after formatting
-* Session Metrics: I/O operation metrics regarding the current session
-* Session Log: data logged on each operation
+* Volume (Statistics): statistical information of the disk after formatting.
+* Session Metrics: I/O operation metrics of the current session.
+* Session Log: data logged on each operation.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_001.png)
 
@@ -45,7 +45,7 @@ The Volume always includes a parameter called "Disk Size" that determines the si
 
 In addition, *StandardDisk* (the sample implementation of a Volume Manager) includes the following adjustable parameters:
 
-* Seek Time: it takes physical disks to move their magnetic heads to the right track.
+* Seek Time: how long it takes physical disks to move their magnetic heads to the right track.
 * Latency: the time it takes disks to rotate so that the head can access the specific sector.
 * Transfer time: how long (on average) it takes for the data to be read and written.
 * Sector Size: the size (in bytes) of each portion of allocation unit. This parameter is locked to 512 bytes, which corresponds to most real life implementations.
@@ -53,11 +53,11 @@ In addition, *StandardDisk* (the sample implementation of a Volume Manager) incl
 
 *SimpleFS* (the sample implementation of a File System) includes the following adjustable parameter:
 
-* Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each lookup.
+* Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each I/O operation.
 
 ### Mounting and Formatting
 
-In order to be used, a disk needs to be mounted and then formatted. Use the appropriate buttons on the menu to mount and format the disk.
+In order to be used, a disk needs to be mounted and then formatted. Use the correspondent buttons on the menu to mount and format the disk.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_004.png)
 
@@ -102,21 +102,21 @@ Each line corresponds to an instruction, with parameters separated by a comma. T
 * "kib" or "kibibyte": 1,024 bytes (2^10 bytes)
 * "bytes" (by default, if omitted)
 
-Note: while Zion allows you to use MB/MiB as size units, files that are too big may not be written or read. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
+Note: while Zion allows you to use MB/MiB as size units, files that are too big may cause instability. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
 
 ### Workload File Generator
 
 Zion provides a tool to generate random I/O instructions. Select the option "Create" from the menu (underneath "Open").
 
-![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_009.png).
-
-![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_010.png)
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_009.png)
 
 In the "Create Workload File" screen, you can select the instructions to include in the workload, the range for the file size, and the number of entries (operations). Note: the "create" option is always selected because the tool needs to have a reference to existing files in order to generate "delete," "read," and "write" instructions.
 
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_010.png)
+
 ## Session
 
-To run a session in the simulator, load a workload file "Open" button on the menu.
+Before running a session in the simulator you first need to load a workload file by clicking the "Open" button on the menu.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_011.png)
 
