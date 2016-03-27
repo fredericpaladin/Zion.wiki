@@ -107,6 +107,7 @@ These parameters are passed (therefore they can be used) as objects in the follo
 
 This is an example of how the values for each parameter can be retrieved and used (note: the order of objects is the same as the sequence of parameters created):
 ```cs
+// Excerpt from VolumeManager.cs
 public void Init(params object[] args)
 {
 	_seekTime = (decimal)args[0];
@@ -173,6 +174,7 @@ The events for the file system are:
 
 This is an example of how to raise the event `WriteCompleted` in the file system:
 ```cs
+// Excerpt from FileSystem.cs
 public uint Create(string filename)
 {
 	// Get next address
@@ -195,6 +197,7 @@ The events for the file system are:
 This is an example of how to raise the event `ReadAddressCompleted` in the volume manager:
 
 ```cs
+// Excerpt from VolumeManager.cs
 public byte[] ReadBlock(uint address)
 {
 	decimal time = _seekTime + _latency + _transferTime;
