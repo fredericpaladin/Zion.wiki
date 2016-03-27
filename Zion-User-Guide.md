@@ -1,24 +1,24 @@
 ## Introduction
 
-Zion File System Simulator is a tool that simulates file systems and volume managers, and how they handle data storage in a virtual environment. Zion was designed as a teaching tool for computer science students, but it can be used by anyone who wants to learn how file systems are used to manage data in a storage unit.
+Zion File System Simulator is a tool that simulates [file systems](https://en.wikipedia.org/wiki/File_system) and [volume managers](https://en.wikipedia.org/wiki/Computer_data_storage). Zion is as a teaching tool for computer science students, but it can be used by anyone who wants to learn how file systems are used to manage data in a storage unit.
 
 Zion is an application that runs on Windows machines. It allows users to run I/O (input/output) instructions such as "create," "delete," "read," and "write" through a simulated file system, and see where files are being stored in a virtual disk (volume).
 
-The application also provide a tool to analyze statistical information which, depending on the implementation of the file system and volume manager, includes the number of I/O operations, the amount of time spent to complete such operations, the space used in the volume and the disk fragmentation, etc.
+The application also provides a tool to analyze statistical information which, depending on the implementation of the file system and volume manager, includes the number of I/O operations, the amount of time spent to complete such operations, the space used in the volume and the disk fragmentation, etc.
 
-Zion File System Simulator provides an interface for .NET applications that allows programmers to create new volume managers and new file systems, which are dynamically loaded into the application through dynamic-link libraries (DLLs).
+Zion File System Simulator includes an interface for .NET applications that allows programmers to create new volume managers and new file systems, which are dynamically loaded into the application through dynamic-link libraries (DLLs).
 
 ## Installation
 
 The application installer can be found at this [GitHub repository](https://github.com/fredericpaladin/Zion).
 
-To install the application, simply follow the instructions of the wizard. The installer allows you to choose whether or not you want to include the modules (DLLs) for SimpleFS and Standard Disk, the sample implementations of a file system and a volume manager, respectively.
+To install the application simply follow the instructions of the wizard. The installer allows you to choose whether or not you want to include the modules (DLLs) for *SimpleFS* and *Standard Disk*, which are the sample implementations of a file system and a volume manager, respectively.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/installation_001.png)
 
 ## Usage
 
-Launch Zion application. The screen is divided into several sections:
+The Zion user interface is divided into the following sections:
 
 * Volume: list of the modules (implementations) installed for the Volume Manager, with the relative adjustable parameters.
 * File System: list of the modules (implementations) installed for the File System, with the relative adjustable parameters.
@@ -31,33 +31,33 @@ Launch Zion application. The screen is divided into several sections:
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_001.png)
 
-On the top left part of the screen, you will see the Volume and File System drop downs, from which you can select the implementation you wish to run.
+On the top left part of the screen you can see the "Volume" and "File System" drop downs, from which you can select the implementation you wish to load.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_002.png)
 
 ### Parameters
 
-Upon selecting the File System and Volume, you will see additional parameters (note: the number and type of parameters depends on each implementation).
+After selecting the File System and Volume, you will see additional parameters for each one of them. Note: the number and type of parameters depends on the implementation of the file system and volume selected.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_003.png)
 
-The Volume includes a parameter called Disk Size that determines how big (in MiB) the virtual disk will be.
+The Volume always includes a parameter called "Disk Size" that determines the size in MiB ([Mebibit](https://en.wikipedia.org/wiki/Mebibit)) of the virtual disk.
 
-In addition, StandardDisk (sample implementation of a Volume Manager) includes the following adjustable parameters:
+In addition, *StandardDisk* (the sample implementation of a Volume Manager) includes the following adjustable parameters:
 
-* Seek Time: it simulates how long (on average) physical disks need to move their magnetic heads to the right track
-* Latency: the time it takes disks to rotate so that the head can access the specific sector
+* Seek Time: it takes physical disks to move their magnetic heads to the right track.
+* Latency: the time it takes disks to rotate so that the head can access the specific sector.
 * Transfer time: how long (on average) it takes for the data to be read and written.
-* Sector Size: the size (in bytes) of each portion of allocation unit. This parameter is currently locked to 512 bytes, like in most real life implementations.
-* Sector Number: the number of portions (sectors) that creates the allocation unit.
+* Sector Size: the size (in bytes) of each portion of allocation unit. This parameter is locked to 512 bytes, which corresponds to most real life implementations.
+* Sector Number: the number of portions (sectors) that make up the allocation unit.
 
-SimpleFS (sample implementation of a File System) include the following adjustable parameter:
+*SimpleFS* (the sample implementation of a File System) includes the following adjustable parameter:
 
 * Lookup Algorithm: if "Circular," the file system keeps track of the current position of the heads; if "None," the heads are moved back to the position "0" after each lookup.
 
 ### Mounting and Formatting
 
-In order to be used, a disk needs to be mounted and then formatted.
+In order to be used, a disk needs to be mounted and then formatted. Use the appropriate buttons on the menu to mount and format the disk.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_004.png)
 
@@ -67,11 +67,11 @@ If both operations are successful, a green check mark will appear next to the Vo
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_006.png)
 
-The Volume Block section shows the allocation units (blocks) available and reserved by the system.
+The "Volume Block" section shows the allocation units (blocks) available and reserved by the system.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_007.png)
 
-Statistical information of the disk includes how much space is available, how much it has been used, and how much is reserved by the system.
+Statistical information of the disk includes how much space is available, how much it has been used, and how much is reserved by the system. At this moment the disk is empty, except for the data for the file system, which is stored in the reserved area of the disk.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_008.png)
 
@@ -95,16 +95,18 @@ The workload is a series of I/O operations such as CREATE, DELETE, READ, and WRI
     WRITE,file8.txt,3972476 bytes
     WRITE,file8.txt,59982 bytes
 
-Each instruction line has different parameters separated by a comma. The first parameter is the instruction type, the second is the file name, and the third one is the size. Size applies to WRITE and READ only, and it can be in one of the following units (not case sensitive):
+Each line corresponds to an instruction, with parameters separated by a comma. The first parameter is the instruction type, the second is the file name, and the third one is the size. Size applies to WRITE and READ only, and it can be in one of the following units (not case sensitive):
 * "mb" or "megabyte": 1,000,000 bytes
 * "mib" or "mebibyte": 1,048,576 bytes (2^20 bytes)
 * "kb" or "kilobyte": 1,000 bytes
 * "kib" or "kibibyte": 1,024 bytes (2^10 bytes)
 * "bytes" (by default, if omitted)
 
-Note: while Zion allows you to use MB/MiB as size units, files that are too big might not be written or read. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
+Note: while Zion allows you to use MB/MiB as size units, files that are too big may not be written or read. This is because Zion actually allocates the same amount of data into memory for simulation purposes.
 
-Zion provides a tool to generate random I/O instructions. Select the option Create from the menu (under the Open option).
+### Workload File Generator
+
+Zion provides a tool to generate random I/O instructions. Select the option "Create" from the menu (underneath "Open").
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_009.png).
 
@@ -114,5 +116,56 @@ In the "Create Workload File" screen, you can select the instructions to include
 
 ## Session
 
-## Metrics
+To run a session in the simulator, load a workload file "Open" button on the menu.
 
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_011.png)
+
+The "Workload" section will show the list of instructions as they appear in the file.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_012.png)
+
+Once the workload is loaded, click the "Run All" button: Zion will execute each instruction from the workload creating, deleting, reading, or writing virtual files from and to the volume, using the file system selected before. The button "Run Selected" (underneath "Run All") allows you to run one instruction at the time, by selecting the desired one from the list of workload.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_013.png)
+
+When all the I/O instructions are executed, you can see the results (space used) in the volume.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_015.png)
+
+Click on the "Files" tab to see the list of available files from the workload. Note: the final list of files may not show all the files from the workload, this is because the table does not show ones that have been delete, but only the files that have been created or written.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_014.png)
+
+Click on any file from the list to see which blocks are occupied by that file. Depending on the I/O operations from the workload, the fragmentation of the disk may be more or less visible: in the example above, the selected file is fragmented, since it does not appear in consecutive allocation units (blocks).
+
+By default, the Volume Blocks highlights the allocation units using the following color legend:
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_019.png)
+
+In the "Preferences" screen, you can choose to highlight the blocks by file instead:
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_018.png)
+
+### Metrics
+
+The "Session Metrics" tab shows the number of bytes read/written from and to the volume, the total time spent for such operations (this is determined by the parameters specified in the Volume), and the number of I/O operations.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_016.png)
+
+### Logs
+
+The "Session Logs" tab shows all the operations performed during the session. Note: the verbosity of the log can be customized in the "Preferences" screen. The session log, together with all the File System and Volume Manager characteristics, can be exported to a text file by clicking the button "Save Log File" from the menu.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_017.png)
+
+## Preferences
+
+The "Preferences" screen allows you to customize Zion according to your needs.
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_017.png)
+
+* Save Session Log File: if selected, a session log file will be automatically saved onto your desktop.
+* Auto Update UI: if selected, the user interface will be updated after each instruction. Updates includes the Volume Blocks and Session Log tab. Note: uncheck this option if the session run is particularly slow.
+* Include File System Log: if selected, additional information from the File System is included in the log.
+* Include Volume Manager Log: if selected, additional information from the Volume Manager is included in the log.
+* Color Highlight: "By Cluster State" highlights the allocation units (in the Volume Blocks section) according to their states (available, used, deleted, reserved, and selected); "By File" highlights the allocation units based on the file (each file has a different color).
