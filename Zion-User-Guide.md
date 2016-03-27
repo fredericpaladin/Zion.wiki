@@ -162,7 +162,7 @@ The "Session Logs" tab shows all the operations performed during the session. No
 
 The "Preferences" screen allows you to customize Zion according to your needs.
 
-![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_017.png)
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_020.png)
 
 * Save Session Log File: if selected, a session log file will be automatically saved onto your desktop.
 * Auto Update UI: if selected, the user interface will be updated after each instruction. Updates includes the Volume Blocks and Session Log tab. Note: uncheck this option if the session run is particularly slow.
