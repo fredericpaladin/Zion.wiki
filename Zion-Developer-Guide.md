@@ -131,7 +131,7 @@ The method `Create()` is called each time there is an I/O instruction to *create
 
 ### Delete File
 
-The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (that is why there is no interaction with the volume manager); however, they need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
+The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (that is why there is no interaction with the volume manager); however, they need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L124).
 
 ### Read File
 
