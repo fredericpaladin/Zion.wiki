@@ -2,7 +2,7 @@
 
 Zion File System Simulator allow programmers to create their own implementation of file system and volume manager, and load them into the application to run workloads of I/O operations against them, and then analyze statistical information for each implementation. Read the [User Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-User-Guide) for more details on how to use Zion.
 
-### File System/Volume Project
+## File System/Volume Project
 
 Create a "Class Library" .NET project in Visual Studio using your favorite .NET language.
 
@@ -24,3 +24,6 @@ On the other hand, to create an implementation of a volume manager, put "Volume"
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_005.png)
 
+After the project has been set up correctly, create a class that represents the actual implementation of the file system (or volume manager), and implement the `IFileSystem` interface (or `IVolume`, in case of volume manager).
+
+![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_006.png)
