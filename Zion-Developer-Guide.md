@@ -1,14 +1,14 @@
 ## Introduction
 
-Zion File System Simulator allow programmers to create their own implementation of file system and volume manager, and load them into the application to run workloads of I/O operations against them, and then analyze statistical information for each implementation. Read the [User Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-User-Guide) for more details on how to use Zion.
+Zion File System Simulator allow programmers to create their own implementation of file system and volume manager, load them into the application to run workloads of I/O operations against them, and then analyze statistical information for each implementation. Refer to the [User Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-User-Guide) for more details on how to install and use Zion.
 
 ## File System/Volume Project
 
-Create a "Class Library" .NET project in Visual Studio using your favorite .NET language.
+In order to create a new implementation of a file system (or volume manager), create a new "Class Library" project in Visual Studio using your favorite .NET language.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_001.png)
 
-Include the library *FileSystemInterface.dll* (found at this [GitHub repository](https://github.com/fredericpaladin/Zion)) in your project.
+Include the library *FileSystemInterface.dll* (found in the [GitHub repository](https://github.com/fredericpaladin/Zion)) in your project.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_002.png)
 
@@ -16,30 +16,30 @@ Right-click on the project name and select "Properties." In the project "Propert
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_003.png)
 
-In the "Title" field enter the name of your implementation, for instance "FAT32," followed by a space, and then "FileSystem" (this will tell Zion that this DLL represents an implementation of a File System).
+In the "Title" field enter the name of your implementation (for instance, "FAT32") followed by a space, and then "FileSystem" (this will tell Zion that this DLL represents an implementation of a File System).
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_004.png)
 
-On the other hand, to create an implementation of a volume manager, put "Volume" after the name of your implementation in the "Title" field ("Assembly Information" screen).
+On the other hand, to create an implementation of a volume manager, put "Volume" after the name of your implementation in the "Title" field.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_005.png)
 
-After the project has been set up correctly, create a class that represents the actual implementation of the file system (or volume manager), and implement the `IFileSystem` interface (or `IVolume`, in case of volume manager).
+After the project has been created and set up, create a class that represents the actual implementation of the new file system (or volume manager), and implement the `IFileSystem` interface (or `IVolume`, in case of volume manager).
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_006.png)
 
 ## I/O Manager
 
-The I/O manager (code not provided) is in charge of *mounting* and *formatting* the volume, as well as reading/writing from and to the disk.
+The I/O manager (source code not provided) is in charge of mounting and formatting the volume, as well as reading/writing from and to the disk.
 
 In Zion, the mounting operations of the I/O manager are:
- 1. Load File System
- 2. Load Volume
- 3. Initialize Volume (calling the method `Init()` from `IVolume`)
+ 1. Load file system
+ 2. Load volume
+ 3. Initialize volume (calling the method `Init()` from `IVolume`)
 
 And the formatting operations are:
- 1. Format Volume (calling the method `FormatVolume()` from `IVolume`)
- 2. Initialize File System Driver (calling the method `DriverEntry()` from `IFileSystem`)
+ 1. Format volume (calling the method `FormatVolume()` from `IVolume`)
+ 2. Initialize file system driver (calling the method `DriverEntry()` from `IFileSystem`)
 
 ## Parameters
 
@@ -83,14 +83,14 @@ public Parameters FileSystemParameters
 
 Parameters are returned (displayed on the screen) in the same sequence as they appear in the code.
 
-For each parameter, you need to specify:
+In order to create a parameter you must specify:
 * Name: the text that will appear on the screen
 * Data type: this determines the type of control rendered on the screen:
  * `bool`: check box
  * `string`: text box
  * `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `float`, `double`, `decimal`: numeric "up/down"
  * `Enum`: drop down. The actual values on the drop down can be the name of each enumeration, or you can customize it by using the `Description` field/class attribute.
-* DisablingMode: this allows Zion to block the value (and make it read-only) after specific events such as mounting and formatting (for instance, the drive size should be read only after the volume is mounted). The possible options are:
+* DisablingMode: this allows Zion to block the value (and making the field read-only) after specific events such as mounting and formatting (for instance, the drive size should be read only after the volume is mounted). The possible options are:
  * `DisablingMode.AfterMount`: the control is disabled after the mounting process.
  * `DisablingMode.AfterFormat`: the control is disabled after the formatting process.
  * `DisablingMode.Never`: the control is never disabled.
@@ -99,13 +99,13 @@ For each parameter, you need to specify:
 * Minimum value (optional): this applies to numerical data types only.
 * Maximum value (optional): this applies to numerical data types only.
 
-These parameters are passed (therefore they can be used) as objects in the following methods:
+The values of the parameters are passed (therefore they can be used) in the following methods:
 
 * `Init` (Volume Manager implementation)
 * `FormatVolume` (Volume Manager implementation)
 * `DriverEntry` (File System implementation)
 
-This is an example of how the values for each parameter can be retrieved and used (note: the order of objects is the same as the sequence of parameters created):
+This is an example of how the values for each parameter can be retrieved and used (note: the order of the objects is the same as the sequence of the parameters):
 ```cs
 // Excerpt from VolumeManager.cs
 public void Init(params object[] args)
