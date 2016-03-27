@@ -41,7 +41,7 @@ After selecting the File System and Volume, you will see additional parameters f
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/usage_003.png)
 
-The Volume always includes a parameter called "Disk Size" that determines the size in MiB ([Mebibit](https://en.wikipedia.org/wiki/Mebibit)) of the virtual disk.
+The Volume always includes a parameter called "Disk Size" that determines the size in MiB ([mebibit](https://en.wikipedia.org/wiki/Mebibit)) of the virtual disk.
 
 In addition, *StandardDisk* (the sample implementation of a Volume Manager) includes the following adjustable parameters:
 
@@ -169,3 +169,7 @@ The "Preferences" screen allows you to customize Zion according to your needs.
 * Include File System Log: if selected, additional information from the File System is included in the log.
 * Include Volume Manager Log: if selected, additional information from the Volume Manager is included in the log.
 * Color Highlight: "By Cluster State" highlights the allocation units (in the Volume Blocks section) according to their states (available, used, deleted, reserved, and selected); "By File" highlights the allocation units based on the file (each file has a different color).
+
+## Customization
+
+Zion includes one implementation of a file system (*SimpleFS*) and a volume manager (*StandardDisk*). The application allows programmers to create their own implementations, for instance FAT32 or NTFS, load them into Zion, and run workloads of I/O operations against them. Follow the [Developer Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-Developer-Guide) for more details.
