@@ -163,16 +163,16 @@ The method `WriteBlock()` is called when the I/O manager (through the File Syste
 
 ## Events
 
-Both `IFileSystem` and `IVolume` interfaces have specific events that can be used in your implementation to pass statistical data back to Zion. Note: raising the events correctly is essential in order for Zion to display the data correctly back to the user.
+Both `IFileSystem` and `IVolume` interfaces have specific events that can be used in your implementation to pass statistical data back to Zion. Raising the events correctly is essential in order for Zion to display the data correctly back to the user.
 
 The events for the file system are:
-* LookupCompleted
-* CreateCompleted
-* DeleteCompleted
-* WriteCompleted
-* ReadCompleted
+* `LookupCompleted`
+* `CreateCompleted`
+* `DeleteCompleted`
+* `WriteCompleted`
+* `ReadCompleted`
 
-This is an example of how to raise the event `WriteCompleted` in the file system:
+This is an example of how to raise the event `WriteCompleted` from the file system:
 ```cs
 // Excerpt from FileSystem.cs
 public uint Create(string filename)
@@ -190,9 +190,9 @@ public uint Create(string filename)
 }
 ```
 
-The events for the file system are:
-* ReadAddressCompleted
-* WriteAddressCompleted
+The events for the volume manager are:
+* `ReadAddressCompleted`
+* `WriteAddressCompleted`
 
 This is an example of how to raise the event `ReadAddressCompleted` in the volume manager:
 
