@@ -123,15 +123,15 @@ This section explains the main details of the implementation of a file system. N
 
 ### Drive Entry
 
-The starting point of the file system is the method `DriverEntry()`, which is called upon formatting. Here you create the data structure (for instance, a File Allocation Table) that represents the map of the volume. Note: this data structure needs to be stored somewhere, therefore it is important that you pass the (estimated) size of this structure into the volume manager, so that it can reserve its space. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L73).
+The starting point of the file system is the method `DriverEntry()`, which is called upon formatting the volume. Here you create the data structure (for instance, a File Allocation Table) that represents a map of the volume, indicating where each block is at which address. Note: this data structure needs to be stored somewhere, therefore it is important that you pass the (estimated) size of this structure into the volume manager, so that it can reserve its space. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L73).
 
 ### Create File
 
-The method `Create()` is called each time there is an I/O instruction to *create* a new file. New files do not have any size, yet; however, they do occupy space (1 block/allocation unit) in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
+The method `Create()` is called each time there is an I/O instruction to *create* a new file. New files do not have any size, yet; however, they do occupy space (1 block/allocation unit) in the volume, therefore you should pass this information to the volume manager. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
 
 ### Delete File
 
-The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (that is why there is no interaction with the volume manager); however, they need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L124).
+The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (therefore there is no interaction with the volume manager); however, files need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L124).
 
 ### Read File
 
@@ -151,7 +151,7 @@ The method `Init()` is called when the volume is getting *mounted*. Here you can
 
 ### Format Volume
 
-The method `FormatVolume()` is called when the volume is getting *formatted*. Here you can set the size and number of allocation units, and give an address to them. To simulate the allocations units, you must create a data structure that represents all the blocks in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L64).
+The method `FormatVolume()` is called when the volume is getting *formatted*. Here you can set the size and number of allocation units, and give them an address. To simulate the allocations units, you must create a data structure that represents all the blocks in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/StandardDisk/VolumeManager.cs#L64).
 
 ### Read Block
 
@@ -163,7 +163,7 @@ The method `WriteBlock()` is called when the I/O manager (through the File Syste
 
 ## Events
 
-Both 'IFileSystem' and 'IVolume' interfaces have specific events that can be used in your implementation to pass statistical data back to Zion. Note: raising the events correctly is essential in order for Zion to display the data correctly back to the user.
+Both `IFileSystem` and `IVolume` interfaces have specific events that can be used in your implementation to pass statistical data back to Zion. Note: raising the events correctly is essential in order for Zion to display the data correctly back to the user.
 
 The events for the file system are:
 * LookupCompleted
