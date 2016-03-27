@@ -28,11 +28,11 @@ After the project has been created and set up, create a class that represents th
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_006.png)
 
-In order to load your new implementation into Zion, build your project and find the output DLL (usually it is in the "bin" folder). Paste the DLL into the Zion installation folder, and launch the application. You should be able to see your new file system (or volume manager) on the list.
+In order to load your new implementation into Zion, build your project and find the output DLL (usually it is in the "bin" folder of your project). Paste the DLL into the Zion installation folder and launch the application. You should be able to see your new file system (or volume manager) on the list.
 
 ![](https://raw.githubusercontent.com/fredericpaladin/Zion/master/Media/dev_007.png)
 
-Note: in order for the new file system (or volume manager) to work properly, you must implement all the methods required by the respective interfaces.
+Note: in order for the new file system (or volume manager) to work properly, you must implement all the methods required by the respective interfaces, otherwise Zion will throw an error message when loading/using the file system or volume.
 
 ## I/O Manager
 
