@@ -122,13 +122,42 @@ TODO
 
 ## File System Implementation
 
-This section explains the main details of the implementation of a file system. Note: you can always follow the example of *SimpleFS* by looking at its [source code](https://github.com/fredericpaladin/Zion/tree/master/SourceCode/SimpleFS).
+This section explains the main details of the implementation of a file system. Note: the descriptions reflect the example of *SimpleFS*, other implementations can follow different rules.
 
-TODO
+### Main Methods
+
+#### Drive Entry
+
+The starting point of the file system is the method `DriverEntry()`, which is called upon formatting. Here you create the data structure (for instance, a File Allocation Table) that represents the map of the volume. Note: this data structure needs to be stored somewhere, therefore it is important that you pass the (estimated) size of this structure into the volume manager, so that it can reserve its space. See [example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L73).
+
+#### Create File
+
+The method `Create()` is called each time there is an I/O instruction to *create* a new file. New files do not have any size, yet; however, they do occupy space (1 block/allocation unit) in the volume. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
+
+#### Delete File
+
+The method `Delete()` is called each time there is an I/O instruction to *delete* a file. File are not removed from the volume (that is why there is no interaction with the volume manager); however, they need to be flagged (in the data structure of the file system) that they do not exist anymore, therefore freeing the allocation units. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L104).
+
+#### Read File
+
+The method `Read()` is called each time there is an I/O instruction to *read* from a file. Use the data structure to retrieve the first block/allocation unit (where the file starts), then the subsequent blocks, and return the data. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L147).
+
+#### Write File
+
+The method `Write()` is called each time there is an I/O instruction to *write* into a file. Use the data structure to retrieve the first block/allocation unit (where the file starts), then the subsequent blocks up to the last one, then append the rest of data. [See example](https://github.com/fredericpaladin/Zion/blob/master/SourceCode/SimpleFS/FileSystem.cs#L185).
+
 
 ## Volume Manager Implementation
 
-This section explains the main details of the implementation of a volume manager. Note: you can always follow the example of *StandardDisk* by looking at its [source code](https://github.com/fredericpaladin/Zion/tree/master/SourceCode/StandardDisk).
+This section explains the main details of the implementation of a volume manager. Note: the descriptions reflect the example of *StandardDisk*, other implementations can follow different rules.
+
+### Create File
+
+### Delete File
+
+### Read File
+
+### Write File
 
 TODO
 
