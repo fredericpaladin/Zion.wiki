@@ -174,6 +174,6 @@ The "Preferences" screen allows you to customize Zion according to your needs.
 * Include Volume Manager Log: if selected, additional information from the Volume Manager is included in the log.
 * Color Highlight: "By Cluster State" highlights the allocation units (in the Volume Blocks section) according to their states (available, used, deleted, reserved, and selected); "By File" highlights the allocation units based on the file (each file has a different color).
 
-## Customization
+## File System/Volume Implementation
 
-Zion includes one implementation of a file system (*SimpleFS*) and a volume manager (*StandardDisk*). The application allows programmers to create their own implementations, for instance FAT32 or NTFS, load them into Zion, and run workloads of I/O operations against them. Follow the [Developer Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-Developer-Guide) for more details.
+Zion includes one implementation of a file system (*SimpleFS*) and one of a volume manager (*StandardDisk*). The application allows programmers to create their own implementations, for instance FAT32 or NTFS, load them into Zion, and run workloads of I/O operations against them. Follow the [Developer Guide](https://github.com/fredericpaladin/Zion/wiki/Zion-Developer-Guide) for more details.
